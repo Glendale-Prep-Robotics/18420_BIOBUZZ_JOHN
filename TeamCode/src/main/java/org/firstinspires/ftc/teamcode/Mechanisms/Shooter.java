@@ -7,7 +7,6 @@ import static org.firstinspires.ftc.teamcode.Mechanisms.GoalPose.redRefereeGoal;
 
 import static dev.nextftc.units.Units.DegreesPerSecond;
 import static dev.nextftc.units.Units.Volts;
-import static dev.nextftc.units.Units.getDegreesPerSecond;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
