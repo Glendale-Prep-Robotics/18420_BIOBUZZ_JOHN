@@ -23,11 +23,8 @@ public class Shooter implements Mechanism {
     public static double KPUp = 0.2;
     public static double KPDown = 0.001;
     public double KPUnknown;
-    public double KI = 0;
-    public double KD = 0;
     public static double KV = 0.0000074;
     public static double KS = 0.005;
-    public double KA = 0;
 
     public static double voltageFactor = 12;
     //F then P then D.
@@ -136,7 +133,7 @@ public class Shooter implements Mechanism {
 
     public boolean ShooterAtVelocity() {
         double velo = shooterMotor2.getEncoderVelocity().abs(DegreesPerSecond);
-        if (velo > 79500) {
+        if (velo > (motorVelo - 500) ){
             return true;
         } else {
             return false;
@@ -145,7 +142,7 @@ public class Shooter implements Mechanism {
 
     public boolean ShooterAtVelocityTeleop() {
         double velo = shooterMotor2.getEncoderVelocity().abs(DegreesPerSecond);
-        if (velo > 70000) {
+        if (velo > (motorVelo - 10000)) {
             return true;
         } else {
             return false;
