@@ -13,6 +13,7 @@ public class Arm implements Mechanism {
     NextServo flowerArm = new NextServo("pa");
 
     public static double DOWN_POSITION = 0.225;
+    public static double UP_POSITION = 0;
 
     //public static double DOWN_POSITION = 0.25;
 
@@ -38,7 +39,7 @@ public class Arm implements Mechanism {
                 break;
 
             case UP:
-                val = 0;
+                val = UP_POSITION;
                 break;
         }
         Telemetry.log("Down Position",DOWN_POSITION);
