@@ -10,6 +10,7 @@ import com.pedropathing.math.Pose;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.hardware.actuators.NextServo;
 import dev.nextftc.robot.Mechanism;
+import dev.nextftc.robot.Telemetry;
 
 @Config
 public class Hood implements Mechanism {
@@ -22,6 +23,7 @@ public class Hood implements Mechanism {
         SHOOT, CLOSE, INIT
     }
     public static HoodState mode = HoodState.INIT;
+
 
     public static double val;
 
