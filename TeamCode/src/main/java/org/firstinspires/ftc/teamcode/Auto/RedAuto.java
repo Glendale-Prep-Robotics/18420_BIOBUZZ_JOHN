@@ -66,6 +66,10 @@ public class RedAuto extends NextOpMode {
     private final Pose beforeFlowerGrab = new Pose(50,118,Math.toRadians(90));
     private final Pose secondShootR = new Pose(59,133,Math.toRadians(0));
 
+    private final Pose b = new Pose (30, 42, Math.toRadians(90));
+    private final Pose secondGrabFlower = new Pose(8, 47, Math.toRadians(180));// for picking up from other flower
+
+
     private Path StartGoFirstShootA() {
         return line(startPose, firstShootA).linear(startPose, firstShootA);
     }
@@ -99,9 +103,24 @@ public class RedAuto extends NextOpMode {
     private Path GrabFlowerGoBeforeGrabFlower(){
         return line(grabFlower, beforeFlowerGrab).linear(grabFlower, beforeFlowerGrab);
     }
-    private Path transitionShootRGoEnd(){
-        return line(transitionShootR, endPose).linear(transitionShootR, endPose);
+    //NEW PATHS
+    private Path transitionShootRGoSecondTransition(){
+        return line(transitionShootR, secondTransition).linear(transitionShootR, secondTransition);
     }
+    private Path SecondTransitionGoSecondGrabFlower() {
+        return line(secondTransition, secondGrabFlower).linear(secondTransition, secondGrabFlower);
+    }
+    private Path SecondGrabFlowerGoSecondTransition(){
+        return line(secondGrabFlower, secondTransition).linear(secondGrabFlower, secondTransition);
+    }
+    private Path SecondTransitionGoSecondShootR(){
+        return line(secondTransition, secondShootR).linear(secondTransition, secondShootR);
+    }
+    private Path SecondShootRGoEndPose(){
+        return line(secondShootR, endPose).linear(secondShootR, endPose);
+    }
+
+
 
 
     public static Command enableShoot(){
@@ -191,9 +210,24 @@ public class RedAuto extends NextOpMode {
                                 follow(follower, transitionShootRGoSecondShootR()), waitMs(turnTime),
                                 spinUp(),shoot(), waitMs(1000),
                                 follow(follower, secondShootRGoTransitionShootR()),
-                                follow(follower, transitionShootRGoEnd()),
-                                disableShoot()
-        )));
+                                //follow(follower, transitionShootRGoEnd()),
+                                follow(follower, transitionShootRGoSecondTransition())
+
+                                )),
+                instant(()->Turret.mode = Turret.TurretTracking.OFF),
+                follow(follower, SecondTransitionGoSecondGrabFlower()),
+                follow(follower, SecondTransitionGoSecondGrabFlower()),
+                intakeToFlower(), waitMs(500),
+                follow(follower, SecondGrabFlowerGoSecondTransition()),
+                parallel(
+                    instant(()-> Turret.mode = Turret.TurretTracking.ON),
+                    sequential(
+                    follow(follower, SecondTransitionGoSecondShootR()),
+                    follow(follower, SecondShootRGoEndPose())
+                    )
+                )
+
+                );
     }
 
 
