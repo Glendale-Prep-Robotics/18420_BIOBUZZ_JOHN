@@ -209,7 +209,7 @@ public class DriverControl extends NextOpMode {
             Brake.mode = Brake.BrakeState.NO_BREAK;
         }
         // YO YO YO MY GABE MAN WHAT IS THIS?
-        //YO YO YOU MY TOMMY ITS TO DIASABLE DRIVE WHILE BRAKE IS ENGAGAED
+        //YO YO YOU MY TOMMY ITS TO DISABLE DRIVE WHILE BRAKE IS ENGAGED
         if(Brake.mode == Brake.BrakeState.BRAKE){
 
         }
@@ -248,6 +248,8 @@ public class DriverControl extends NextOpMode {
        Telemetry.log("blue referee goal", blueRefereeGoal);
        Telemetry.log("red Audience goal", blueAudienceGoal);
        Telemetry.log("red Referee goal", redRefereeGoal);
+       Telemetry.log("audience offset", manual_Offset_Audience);
+       Telemetry.log("referee offset", manual_Offset_Referee);
 
     }
 

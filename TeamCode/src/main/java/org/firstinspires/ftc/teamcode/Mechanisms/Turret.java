@@ -111,7 +111,7 @@ public class Turret implements Mechanism {
             offsetAngle = trueAngleDegrees + AudienceOffset;
         }
 
-        trackingAngle = (offsetAngle*DEGREES_PER_TICK) +0.5;
+        trackingAngle = (offsetAngle*DEGREES_PER_TICK) + 0.5;
 
         Telemetry.log("target Angle", trueAngle);
         Telemetry.log("robo heading", Math.toDegrees(robotHeading));

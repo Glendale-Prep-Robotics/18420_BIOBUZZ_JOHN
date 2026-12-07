@@ -25,7 +25,7 @@ public class Sensor implements Mechanism {
     public static double NOT_COLOR = 0.28;
     double val;
 
-    public static double distance = 3.5;
+    public static double distance = 3.85;
     @Override
     public void periodic(){
         rightSensor.update();
