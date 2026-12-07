@@ -10,7 +10,7 @@ public class  GoalPose implements Mechanism {
     public static int fieldLengthXY = 144;
 
     public static double redaudienceX = 58;
-    public static double redRefereeX = 58;
+    public static double redRefereeX = 52;
 
     public static double redRefereeY = 75;
     public static double redAudienceY = 60;

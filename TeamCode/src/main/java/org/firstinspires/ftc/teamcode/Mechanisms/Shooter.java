@@ -19,8 +19,8 @@ import dev.nextftc.robot.Telemetry;
 @Config
 public class Shooter implements Mechanism {
 
-    public static double KPUp = 0.00015;
-    public static double KPDown = 0.001;
+    public static double KPUp = 0.001;
+    public static double KPDown = 0.008;
     public double KPUnknown;
     public static double KV = 0.0000101;
     public static double KS = 0.005;
