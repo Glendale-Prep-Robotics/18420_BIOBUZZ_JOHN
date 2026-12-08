@@ -29,7 +29,7 @@ public class Shooter implements Mechanism {
     //F then P then D.
 
     NextMotor shooterMotor2 = new NextMotor("sm2");
-    NextMotor shooterMotor1 = new NextMotor("sm1")tu;
+    NextMotor shooterMotor1 = new NextMotor("sm1");
 
     public enum ShooterMode{
         ON, OFF
