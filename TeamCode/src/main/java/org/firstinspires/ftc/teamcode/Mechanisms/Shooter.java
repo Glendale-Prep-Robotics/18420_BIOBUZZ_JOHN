@@ -22,14 +22,14 @@ public class Shooter implements Mechanism {
     public static double KPUp = 0.001;
     public static double KPDown = 0.008;
     public double KPUnknown;
-    public static double KV = 0.000451;
+    public static double KV = 0.0000451;
     public static double KS = 0.005;
 
     public static double voltageFactor = 12;
     //F then P then D.
 
     NextMotor shooterMotor2 = new NextMotor("sm2");
-    NextMotor shooterMotor1 = new NextMotor("sm1");
+    NextMotor shooterMotor1 = new NextMotor("sm1")tu;
 
     public enum ShooterMode{
         ON, OFF
