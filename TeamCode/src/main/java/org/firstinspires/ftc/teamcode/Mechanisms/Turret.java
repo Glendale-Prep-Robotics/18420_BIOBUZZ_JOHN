@@ -116,6 +116,7 @@ public class Turret implements Mechanism {
         Telemetry.log("target Angle", trueAngle);
         Telemetry.log("robo heading", Math.toDegrees(robotHeading));
         Telemetry.log("calculated angle", Math.toDegrees(angle));
+        Telemetry.log("offset angle", offsetAngle);
     }
 
     public void goToZero(){

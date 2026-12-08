@@ -22,7 +22,7 @@ public class Shooter implements Mechanism {
     public static double KPUp = 0.001;
     public static double KPDown = 0.008;
     public double KPUnknown;
-    public static double KV = 0.0000101;
+    public static double KV = 0.000451;
     public static double KS = 0.005;
 
     public static double voltageFactor = 12;
@@ -49,8 +49,8 @@ public class Shooter implements Mechanism {
     @Override
     public void periodic(){
 
-        shooterMotor1.follow(shooterMotor2, NextMotor.Direction.REVERSE);
-        shooterMotor1.setDirection(NextMotor.Direction.REVERSE);
+        shooterMotor2.follow(shooterMotor1, NextMotor.Direction.FORWARD);
+        //shooterMotor1.setDirection(NextMotor.Direction.REVERSE);
         shooterMotor2.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
         shooterMotor1.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
 //        shooterMotor1.setAnglePerCount(new Angle(0.22439947142,Radians)); //maybe?
@@ -71,7 +71,7 @@ public class Shooter implements Mechanism {
 
         realSpeed = Range.clip(power,0,1);
         realSpeed = realSpeed * voltageFactor;
-        shooterMotor1.setVoltage(Volts.of(realSpeed));
+        shooterMotor2.setVoltage(Volts.of(realSpeed));
         Telemetry.log("current Speed", currentSpeed);
         Telemetry.log("setPoint", realSpeed);
         Telemetry.log("shooter Error", motorVelo-currentSpeed);
@@ -141,7 +141,7 @@ public class Shooter implements Mechanism {
 
     public boolean ShooterAtVelocityTeleop() {
         double velo = shooterMotor2.getEncoderVelocity().abs(DegreesPerSecond);
-        if (velo > (motorVelo - 10000)) {
+        if (velo > (motorVelo - 20000)) {
             return true;
         } else {
             return false;
