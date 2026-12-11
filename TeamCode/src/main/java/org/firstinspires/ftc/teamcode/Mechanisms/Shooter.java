@@ -39,9 +39,7 @@ public class Shooter implements Mechanism {
 
     public double val;
 
-    public static double motorVelo = 80000;//good far shoot: 80545
-
-    public static double farShoot = 82500;
+    public static double motorVelo;//good far shoot: 80545
 
     public double realSpeed;
 
@@ -126,13 +124,14 @@ public class Shooter implements Mechanism {
 
         double distance = Math.sqrt((xVal*xVal)+(yVal*yVal));
 
-        double velo = (251.73077*distance) + 69972.3077;//write function here
-        //motorVelo = velo;
+        //double velo = (-0.813802*(distance*distance*distance))+(87.89063*(distance*distance))-(2807.29167*distance)+103500;//write function here
+        double velo = (250*distance)+69375;
+        motorVelo = velo;
     }
 
     public boolean ShooterAtVelocity() {
         double velo = shooterMotor2.getEncoderVelocity().abs(DegreesPerSecond);
-        if (velo > (motorVelo - 500) ){
+        if (velo > (motorVelo - 1000) ){
             return true;
         } else {
             return false;

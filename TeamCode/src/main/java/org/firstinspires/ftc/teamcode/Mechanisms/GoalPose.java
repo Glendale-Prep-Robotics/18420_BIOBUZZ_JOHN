@@ -15,7 +15,7 @@ public class  GoalPose implements Mechanism {
     public static double redRefereeY = 75;
     public static double redAudienceY = 60;
 
-    public static double blueRefereeX = 85;
+    public static double blueRefereeX = 82;
     public static double blueAudienceX = 82;
 
     public static double blueRefereeY = 75;
@@ -30,7 +30,7 @@ public class  GoalPose implements Mechanism {
     public void periodic() {
         redAudienceGoal = new Pose(redaudienceX, redAudienceY);
         redRefereeGoal = new Pose(redRefereeX, redRefereeY);
-        blueRefereeGoal = new Pose(blueAudienceX, blueAudienceY);
-        blueAudienceGoal = new Pose(blueRefereeX, blueRefereeY);
+        blueRefereeGoal = new Pose(blueRefereeX, blueRefereeY);
+        blueAudienceGoal = new Pose(blueAudienceX, blueAudienceY);
     }
 }

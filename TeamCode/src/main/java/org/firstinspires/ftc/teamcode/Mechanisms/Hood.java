@@ -6,6 +6,7 @@ import static org.firstinspires.ftc.teamcode.Mechanisms.GoalPose.redAudienceGoal
 import static org.firstinspires.ftc.teamcode.Mechanisms.GoalPose.redRefereeGoal;
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.util.Range;
 
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.hardware.actuators.NextServo;
@@ -18,7 +19,6 @@ public class Hood implements Mechanism {
     //NextServo hoodServo2 = new NextServo("hs2");
 
     public static double closeHoodPosition = 0;
-    public static double OpenHoodPosition = 0.23;
     public enum HoodState {
         SHOOT, CLOSE, INIT
     }
@@ -32,7 +32,7 @@ public class Hood implements Mechanism {
     public void periodic(){
         switch (mode){
             case SHOOT:
-                val = OpenHoodPosition;
+                val = hoodVal;
                 break;
 
             case CLOSE:
@@ -80,8 +80,12 @@ public class Hood implements Mechanism {
 
         double distance = Math.sqrt((xVal*xVal)+(yVal*yVal));
 
-        double hoodvelo = (-0.0203846*distance) + 1.22615;//write function here
+        double hoodvelo = (-0.0000011157*(distance*distance*distance*distance))+(0.00014617*(distance*distance*distance))-(0.00691072*(distance*distance))+(0.122087*distance);
+        hoodvelo = Range.clip(hoodvelo,0,1);
 
-        //hoodVal = hoodvelo;
+        hoodVal = hoodvelo;
+
+        Telemetry.log("robo y", robotY);
+        Telemetry.log("goal Pose", goalPose);
     }
 }
