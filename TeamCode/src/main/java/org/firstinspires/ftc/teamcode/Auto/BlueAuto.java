@@ -32,6 +32,7 @@ import org.firstinspires.ftc.teamcode.Teleop.NextRobot;
 import org.firstinspires.ftc.teamcode.Variables.GlobalPose;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import dev.nextftc.robot.Telemetry;
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
 
@@ -180,6 +181,8 @@ public class BlueAuto extends NextOpMode {
         robot.shooter.refreshShooterVelo(follower.pose(), GlobalPose.redAlliance);
         robot.hood.refreshHoodVal(follower.pose(), GlobalPose.redAlliance);
         robot.turret.getTurretAngle(follower.pose(), GlobalPose.redAlliance,0,0);
+        Telemetry.log("shooter at velocity", robot.shooter.ShooterAtVelocity());
+
 
     }
 

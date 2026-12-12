@@ -9,11 +9,11 @@ import dev.nextftc.robot.Mechanism;
 public class  GoalPose implements Mechanism {
     public static int fieldLengthXY = 144;
 
-    public static double redaudienceX = 58;
-    public static double redRefereeX = 52;
+    public static double redaudienceX = 62;
+    public static double redRefereeX = 70;
 
-    public static double redRefereeY = 75;
-    public static double redAudienceY = 60;
+    public static double redRefereeY = 81;
+    public static double redAudienceY = 58;
 
     public static double blueRefereeX = 82;
     public static double blueAudienceX = 82;

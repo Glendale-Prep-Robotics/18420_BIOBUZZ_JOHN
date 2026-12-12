@@ -122,7 +122,6 @@ public class RedAuto extends NextOpMode {
 
 
 
-
     public static Command enableShoot(){
         return parallel(
                 instant(()-> BallBlock.mode = BallBlock.BlockState.BALL_NO),
@@ -223,6 +222,8 @@ public class RedAuto extends NextOpMode {
                     instant(()-> Turret.mode = Turret.TurretTracking.ON),
                     sequential(
                     follow(follower, SecondTransitionGoSecondShootR()),
+                            spinUp(),shoot(), waitMs(1000),
+
                     follow(follower, SecondShootRGoEndPose())
                     )
                 )

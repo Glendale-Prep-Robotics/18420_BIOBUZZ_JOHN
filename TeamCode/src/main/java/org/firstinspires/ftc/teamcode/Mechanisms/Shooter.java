@@ -131,7 +131,7 @@ public class Shooter implements Mechanism {
 
     public boolean ShooterAtVelocity() {
         double velo = shooterMotor2.getEncoderVelocity().abs(DegreesPerSecond);
-        if (velo > (motorVelo - 1000) ){
+        if (velo > (motorVelo - 5000) ){
             return true;
         } else {
             return false;
